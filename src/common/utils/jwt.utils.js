@@ -1,11 +1,9 @@
 import crypto from 'crypto'
 
-const generateRestToken = () => {
-
+const generateToken = ({email, role}) => {
     const rowToken=crypto.randomBytes(32).toString('hex')
     const hashedToken=crypto.createHash('sha256').update(rowToken).digest('hex')
-    return hashedToken
-    
+    return {rowToken, hashedToken}
 }
 
-export {generateRestToken}
+export {generateToken}
